@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather & Packing Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay" hidden>
+    <div class="spinner"></div>
+    <p>Fetching weather…</p>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <h1>🌤️ Weather &amp; Packing Planner</h1>
+      
+      <!-- Unit Toggle -->
+      <div class="unit-toggle">
+        <button id="btn-celsius" class="active">°C</button>
+        <span>|</span>
+        <button id="btn-fahrenheit">°F</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Search Section -->
+    <section class="search-section">
+      <form id="search-form">
+        <input id="city-input" type="text" placeholder="Search for a city… (e.g. London)" autocomplete="off" required />
+        <button id="search-btn" type="submit">Search</button>
+      </form>
+      <div id="error-banner" class="error-banner" hidden></div>
+    </section>
+
+    <!-- Weather Section (Hidden initially) -->
+    <section id="weather-section" hidden>
+      
+      <div class="top-row">
+        <!-- Current Weather -->
+        <div class="card" id="current-card">
+          <h2>Current Weather</h2>
+          <div id="current-content"></div>
+        </div>
+
+        <!-- Packing Suggestions -->
+        <div class="card" id="packing-card">
+          <h2>🎒 Packing Suggestions</h2>
+          <div id="packing-content"></div>
+        </div>
+      </div>
+
+      <!-- 3-Day Forecast -->
+      <h2>3-Day Forecast</h2>
+      <div id="forecast-strip" class="forecast-strip"></div>
+
+    </section>
+
+    <!-- Empty State (Shown initially) -->
+    <div id="empty-state" class="empty-state">
+      <div class="globe-icon">🌍</div>
+      <h2>Where are you headed?</h2>
+      <p>Search a city to get the weather forecast and smart packing suggestions.</p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

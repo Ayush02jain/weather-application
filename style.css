@@ -1,0 +1,90 @@
+:root {
+  --bg-color: #1a1a2e;
+  --accent-color: #6c63ff;
+  --text: #f0f4ff;
+  --card-bg: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: sans-serif;
+  color: var(--text);
+  background: var(--bg-color);
+  transition: background 0.5s ease;
+  min-height: 100vh;
+}
+
+[hidden] { display: none !important; }
+
+/* Header */
+.app-header {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.unit-toggle button {
+  background: none; border: none; color: gray; cursor: pointer; font-weight: bold; font-size: 1rem;
+}
+.unit-toggle button.active { color: var(--accent-color); }
+
+/* Main Layout */
+.app-main {
+  max-width: 900px; margin: 2rem auto; padding: 0 1rem;
+}
+
+/* Search */
+#search-form {
+  display: flex; gap: 1rem; margin-bottom: 1rem;
+}
+#search-form input {
+  flex: 1; padding: 0.8rem; border-radius: 8px; border: none; outline: none; font-size: 1rem;
+}
+#search-form button {
+  padding: 0.8rem 1.5rem; border-radius: 8px; border: none; background: var(--accent-color); color: white; cursor: pointer; font-weight: bold; font-size: 1rem;
+}
+
+.error-banner {
+  background: #ff4d4f; color: white; padding: 0.8rem; border-radius: 8px; margin-bottom: 1rem;
+}
+
+/* Cards */
+.top-row {
+  display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;
+}
+.card {
+  flex: 1; min-width: 300px; background: var(--card-bg); padding: 1.5rem; border-radius: 12px; backdrop-filter: blur(10px);
+}
+.card h2 { margin-bottom: 1rem; font-size: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 0.5rem; }
+
+/* Forecast */
+.forecast-strip {
+  display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;
+}
+.forecast-card {
+  flex: 1; min-width: 120px; background: var(--card-bg); padding: 1rem; border-radius: 12px; text-align: center;
+}
+
+/* Empty State & Loading */
+.empty-state { text-align: center; padding: 4rem 1rem; }
+.globe-icon { font-size: 4rem; margin-bottom: 1rem; }
+.loading-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100;
+}
+.spinner {
+  width: 40px; height: 40px; border: 4px solid #ccc; border-top-color: var(--accent-color); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Packing list */
+.packing-list { list-style: none; }
+.packing-list li { margin-bottom: 0.5rem; cursor: pointer; }
+.packing-list li.checked { text-decoration: line-through; opacity: 0.5; }
+
+.weather-main { display: flex; align-items: center; gap: 1rem; font-size: 2rem; font-weight: bold; }
